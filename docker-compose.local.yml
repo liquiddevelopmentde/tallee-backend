@@ -5,9 +5,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      # Read-only mount — container cannot write back to the host.
-      # Debug fixtures travel with the source (src/data/*.json),
-      # so nothing else needs mounting here.
+      # Read-only mount. Container cannot write back to the host
       - ./src:/app:ro,z
     command: >
       uvicorn main:api
@@ -28,7 +26,7 @@ services:
 
   redis:
     image: redis:7.4-alpine
-    # Disable RDB snapshots and AOF — pure in-memory, appropriate for
+    # Disable RDB snapshots and AOF. Pure in-memory, appropriate for
     # ephemeral short-TTL payloads. !nothing survives a restart!
     command: redis-server --save "" --appendonly no
     networks:

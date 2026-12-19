@@ -3,9 +3,7 @@ services:
     build: .
     env_file: .env
     volumes:
-      # Read-only mount — container cannot write back to the host.
-      # Debug fixtures travel with the source (src/data/*.json),
-      # so nothing else needs mounting here.
+      # Read-only mount. Container cannot write back to the host
       - ./src:/app:ro,z
     command: >
       uvicorn main:api
@@ -26,7 +24,7 @@ services:
 
   redis:
     image: redis:7.4-alpine
-    # Disable RDB snapshots and AOF — pure in-memory, appropriate for
+    # Disable RDB snapshots and AOF. Pure in-memory, appropriate for
     # ephemeral short-TTL payloads. !nothing survives a restart!
     command: redis-server --save "" --appendonly no
     networks:
@@ -48,5 +46,5 @@ networks:
     internal: true  # Fully isolated. No outbound internet, not reachable from the host
 
   web:
-    external: true  # Must already exist; created by our central Caddy compose.
+    external: true  # Must already exist. Created by our central Caddy compose.
     name: web

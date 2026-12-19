@@ -8,7 +8,7 @@ RUN adduser --disabled-password --no-create-home appuser
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Source already contains the debug fixtures (src/data/*.json)
+# Copy source with correct ownership so appuser can read it
 COPY --chown=appuser:appuser src/ .
 
 USER appuser

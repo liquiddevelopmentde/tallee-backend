@@ -61,6 +61,8 @@ Retrieves a previously created share by its [token](/docs/reference/token.md).
 |-----------|----------|------------------------------------------|
 | `payload` | `object` | The original JSON object that was stored |
 
+The reserved debug tokens `DEBUG0`–`DEBUG3` are permanently available and return their fixed debug matches instead of stored data. See [Token](/docs/reference/token.md#reserved-tokens).
+
 
 ### Error responses
 
