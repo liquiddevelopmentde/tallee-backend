@@ -17,7 +17,33 @@
     "createdAt": "2026-01-01T12:00:00.000Z",
     "name": "Debug Group",
     "description": "Permanent debug group for code GRP222",
-    "color": "blue"
+    "color": "blue",
+    "members": [
+      {
+        "id": "0f9ff204-1f67-4cef-9f4f-de172fbbb2d8",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "name": "Felix",
+        "description": "",
+        "deleted": false,
+        "nameCount": 0
+      },
+      {
+        "id": "4252d8a5-f1dd-43e8-a6e2-95aa2a2505d1",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "name": "Mathis",
+        "description": "",
+        "deleted": false,
+        "nameCount": 0
+      },
+      {
+        "id": "b4095d1a-51f3-4f08-b813-55945660260d",
+        "createdAt": "2026-01-01T12:00:00.000Z",
+        "name": "Yannick",
+        "description": "",
+        "deleted": false,
+        "nameCount": 0
+      }
+    ]
   },
   "players": [
     {
@@ -61,5 +87,5 @@
       "change": 12
     }
   },
-  "notes": "Permanent debug match with group for code GRP222"
+  "notes": "Permanent debug match with group for code DEBUG1"
 }
