@@ -9,6 +9,8 @@ from __future__ import annotations
 import config
 import json
 
+from pathlib import Path
+
 from ..limits import limiter
 from ..token import Token
 from data import Entry
@@ -27,13 +29,10 @@ from typing import Optional
 
 router: APIRouter = APIRouter(prefix="/v1/shares")
 
-with open(config.DEBUG_MATCHES["DEBUGX"], encoding="utf-8") as f:
-    DEBUG_MATCH_PAYLOAD: Dict[str, Any] = json.load(f)
-
-DEBUG_MATCH_PAYLOADS: Dict[str, Dict[str, Any]] = {}
-for _token_value, _path in config.DEBUG_MATCHES.items():
-    with open(_path, encoding="utf-8") as _f:
-        DEBUG_MATCH_PAYLOADS[_token_value] = json.load(_f)
+DEBUG_MATCH_PAYLOADS: Dict[str, Dict[str, Any]] = {
+    token_value: json.loads(Path(path).read_text(encoding="utf-8"))
+    for token_value, path in config.DEBUG_MATCHES.items()
+}
 
 
 @router.post(path="/", status_code=201)
@@ -52,13 +51,14 @@ async def create(request: Request, payload: Dict[str, Any] = Body(...)) -> Dict[
 @router.get(path="/{token}")
 @limiter.limit(config.API_REQUEST_RATE_LIMIT_READ)
 async def get(request: Request, token: str) -> Dict[str, Any]:
+    debug_payload: Optional[Dict[str, Any]] = DEBUG_MATCH_PAYLOADS.get(token.strip().upper())
+    if debug_payload is not None:
+        return {"payload": debug_payload}
+
     try:
         token: Token = Token(token)
     except ValueError as err:
         raise HTTPException(status_code=404) from err
-
-    if token.value in DEBUG_MATCH_PAYLOADS:
-        return {"payload": DEBUG_MATCH_PAYLOADS[token.value]}
 
     store: Store = request.app.state.redis.get()
 

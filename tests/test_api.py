@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -101,7 +102,7 @@ def test_oversized_payload_is_413(client):
 
 
 def test_generate_never_returns_debug_token():
-    with patch("api.token.secrets.choice", side_effect=[*"DEBUGX", *"AAAAAA"]):
+    with patch("api.token.secrets.choice", side_effect=[*"DEBUG2", *"AAAAAA"]):
         assert Token.generate().value == "AAAAAA"
 
 
@@ -112,33 +113,31 @@ def test_generate_never_returns_any_reserved_debug_token():
 
 
 def _debug_payload(token_value: str):
-    import json
-
     with open(config.DEBUG_MATCHES[token_value], encoding="utf-8") as f:
         return json.load(f)
 
 
 def test_debug_token_returns_200_with_correct_data(client):
-    resp = client.get("/v1/shares/DEBUGX")
+    resp = client.get("/v1/shares/DEBUG0")
     assert resp.status_code == 200
-    assert resp.json()["payload"] == _debug_payload("DEBUGX")
+    assert resp.json()["payload"] == _debug_payload("DEBUG0")
 
 
-@pytest.mark.parametrize("token", ["debugx", "DEBUGX", "dEbUgX"])
+@pytest.mark.parametrize("token", ["debug0", "DEBUG0", "dEbUg0"])
 def test_debug_token_is_case_insensitive(client, token):
     resp = client.get(f"/v1/shares/{token}")
     assert resp.status_code == 200
-    assert resp.json()["payload"] == _debug_payload("DEBUGX")
+    assert resp.json()["payload"] == _debug_payload("DEBUG0")
 
 
-@pytest.mark.parametrize("token", ["DEBUGX", "GRP222", "PAAR22", "TEAM22"])
+@pytest.mark.parametrize("token", ["DEBUG0", "DEBUG1", "DEBUG2", "DEBUG3"])
 def test_all_debug_tokens_return_their_fixture(client, token):
     resp = client.get(f"/v1/shares/{token}")
     assert resp.status_code == 200, resp.text
     assert resp.json()["payload"] == _debug_payload(token)
 
 
-@pytest.mark.parametrize("token", ["grp222", "paar22", "team22"])
+@pytest.mark.parametrize("token", ["debug1", "debug2", "debug3"])
 def test_additional_debug_tokens_are_case_insensitive(client, token):
     resp = client.get(f"/v1/shares/{token}")
     assert resp.status_code == 200, resp.text

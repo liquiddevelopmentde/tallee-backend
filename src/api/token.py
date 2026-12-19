@@ -29,8 +29,8 @@ class Token:
 
         object.__setattr__(self, "value", normalized)
 
-    @staticmethod
-    def generate() -> Token:
+    @classmethod
+    def generate(cls) -> Token:
         """
         Generate a new random token.
 
@@ -38,14 +38,12 @@ class Token:
         Reserved debug tokens are never returned.
         """
         while True:
-            token = Token(
-                "".join(
-                    secrets.choice(config.TALLEE_SHARE_TOKEN_ALPHABET)
-                    for _ in range(config.TALLEE_SHARE_TOKEN_LENGTH)
-                )
+            value = "".join(
+                secrets.choice(config.TALLEE_SHARE_TOKEN_ALPHABET)
+                for _ in range(config.TALLEE_SHARE_TOKEN_LENGTH)
             )
-            if token.value not in config.DEBUG_TOKENS:
-                return token
+            if value not in config.DEBUG_TOKENS:
+                return cls(value)
 
     def __str__(self) -> str:
         return self.value

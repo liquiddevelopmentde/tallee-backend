@@ -21,13 +21,11 @@ TALLEE_SHARE_TOKEN_LETTERS: str = "ABCDEFGHJKMNPQRSTUVWXYZ"
 TALLEE_SHARE_TOKEN_NUMBERS: str = "23456789"
 TALLEE_SHARE_TOKEN_ALPHABET: str = TALLEE_SHARE_TOKEN_LETTERS + TALLEE_SHARE_TOKEN_NUMBERS
 TALLEE_SHARE_TOKEN_LENGTH: int = 6  # 6 Characters
-DEBUG_TOKENS: tuple[str, ...] = ("DEBUGX", "GRP222", "PAAR22", "TEAM22")
-# Fixtures live next to this file, so the path works locally and in the
-# container (where ./src is mounted at /app) without extra volume mounts.
+DEBUG_TOKENS: tuple[str, ...] = ("DEBUG0", "DEBUG1", "DEBUG2", "DEBUG3")
 _DATA_DIR: Path = Path(__file__).resolve().parent / "data"
 DEBUG_MATCHES: dict[str, str] = {
-    "DEBUGX": str(_DATA_DIR / "debug-match.json"),
-    "GRP222": str(_DATA_DIR / "debug-match-group.json"),
-    "PAAR22": str(_DATA_DIR / "debug-match-pairs.json"),
-    "TEAM22": str(_DATA_DIR / "debug-match-teams.json"),
+    "DEBUG0": str(_DATA_DIR / "debug-match.json"),
+    "DEBUG1": str(_DATA_DIR / "debug-match-group.json"),
+    "DEBUG2": str(_DATA_DIR / "debug-match-pairs.json"),
+    "DEBUG3": str(_DATA_DIR / "debug-match-teams.json"),
 }
