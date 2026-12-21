@@ -4,6 +4,7 @@ This file contains all api exception handlers
 from __future__ import annotations
 
 from fastapi import FastAPI
+from fastapi import Request
 from fastapi import Response
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
